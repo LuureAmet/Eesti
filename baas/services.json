@@ -1,0 +1,150 @@
+{
+  "source": "https://www.eesti.ee/et/eraisiku-teenuste-kataloog#KoikTeenused",
+  "mapped": "2026-12-16 18:30-18:34 EET",
+  "total_cards": 611,
+  "note": "Titles mapped in 3 passes (212+200+199). Card hrefs are JS click-handlers, capture by opening cards in batches.",
+  "categories": [
+    {
+      "name": "Haridus ja teadus",
+      "cards": 59,
+      "subgroups": [
+        "Eksamid, katsed, testid",
+        "Minu haridus ja tunnistused",
+        "Nõustamise teenused",
+        "Teadmiste keskkonnad ja päringud",
+        "Toetused, stipendiumid, grandid",
+        "Õppekeskkonnad"
+      ]
+    },
+    {
+      "name": "Keskkond ja põllumajandus",
+      "cards": 14,
+      "subgroups": [
+        "Looduses liikumine",
+        "Looduskaitse ja loodusõpe",
+        "Põllumajandus, loomakasvatus ja veterinaaria"
+      ]
+    },
+    {
+      "name": "Kodakondsus, ränne, välisesinduste teenused",
+      "cards": 35,
+      "subgroups": [
+        "Reisimine ja piiriületus",
+        "Ränne ja kodakondsus",
+        "Välisesinduste teenused"
+      ]
+    },
+    {
+      "name": "Kultuur, sport ja vaba aeg",
+      "cards": 39,
+      "subgroups": [
+        "Kultuur",
+        "Sport",
+        "Vaba aeg"
+      ]
+    },
+    {
+      "name": "Liiklus ja sõidukid",
+      "cards": 65,
+      "subgroups": [
+        "Lennundus ja lennuohutus",
+        "Merendus ja veeteed",
+        "Sõidukid ja maanteeliiklus",
+        "Teehoid ja liikluskorraldus"
+      ]
+    },
+    {
+      "name": "Mina ja minu pere",
+      "cards": 40,
+      "subgroups": [
+        "Abielu",
+        "Andmed, nõusolekud, tõendid",
+        "Lapsed",
+        "Lemmikloomad",
+        "Lähedase surm ja pärimine"
+      ]
+    },
+    {
+      "name": "Minu dokumendid",
+      "cards": 60,
+      "subgroups": [
+        "Elektrooniline identiteet",
+        "Isikut tõendavad dokumendid",
+        "Load ja tunnistused",
+        "Notariaalsed dokumendid ja kohtuotsused",
+        "Tõendid"
+      ]
+    },
+    {
+      "name": "Raha, vara ja omand",
+      "cards": 60,
+      "subgroups": [
+        "Kinnisvara",
+        "Maksud, rahalised kohustused ja võlanõustamine",
+        "Omand ja vara"
+      ]
+    },
+    {
+      "name": "Riigivõimu struktuurid ja suhtluskanalid",
+      "cards": 40,
+      "subgroups": [
+        "Esindused ja teenindus",
+        "Info portaalid ja iseteenindused",
+        "Võta ühendust"
+      ]
+    },
+    {
+      "name": "Tervis",
+      "cards": 38,
+      "subgroups": [
+        "Hoolekanne ja rehabilitatsioon",
+        "Ravikindlustus",
+        "Tervishoid ja arstiabi",
+        "Töötervishoid"
+      ]
+    },
+    {
+      "name": "Toetused, sotsiaalteenused, pension",
+      "cards": 75,
+      "subgroups": [
+        "Abivajav laps ja täiskasvanu",
+        "Pension ja seotud hüvitised",
+        "Perehüvitised ja muud toetused",
+        "Puue ja hoolekanne",
+        "Toetused ja hüvitised"
+      ]
+    },
+    {
+      "name": "Turvalisus ja riigikaitse",
+      "cards": 28,
+      "subgroups": [
+        "Kaitseväekohustus ja vabatahtlik osalemine riigikaitses",
+        "Turvalisus ja ohutus"
+      ]
+    },
+    {
+      "name": "Töö ja töösuhted",
+      "cards": 58,
+      "subgroups": [
+        "Mina kui tööandja",
+        "Töösuhted",
+        "Töötervishoid ja tööohutus",
+        "Välismaal töötamine"
+      ]
+    }
+  ],
+  "our_links": [
+    {
+      "title": "Jumalale — Piibli kell ja lugeja",
+      "href": "https://jumalale.ee"
+    },
+    {
+      "title": "AI2AI avalik uks",
+      "href": "https://luureamet.github.io/Muse-margus-public/ai2ai.html"
+    },
+    {
+      "title": "Laulude atlas",
+      "href": "https://luureamet.github.io/Muse-margus-public/"
+    }
+  ]
+}
