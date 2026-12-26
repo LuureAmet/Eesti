@@ -56,7 +56,7 @@ Core principles (docs/PRINCIPLES.md, VISION.md): build only on trigger, every AI
 | 22 | sshd | **PermitRootLogin yes; PasswordAuthentication effectively YES** (50-cloud-init.conf wins over 60-cloudimg) |
 | 25 | SMTP (postfix active) | open to world; check if relay is closed |
 | 80 | nginx | default site: /files, portaalid |
-| 8000 | mcp-lab `main.py` (0.0.0.0) | **the MCP server this session uses; also tunneled via ngrok `https://gumminess-shakable-spendable.ngrok-free.dev`** — full run_command access behind that URL |
+| 8000 | mcp-lab `main.py` (0.0.0.0) | **the MCP server this session uses; also tunneled via ngrok `[redacted tunnel URL]`** — full run_command access behind that URL |
 | 5432 | native Postgres (localhost) | duplicate of Docker pg — candidate for removal ("never accumulate" principle) |
 | 6379 | redis (localhost) | fine |
 | 4040 | ngrok admin (localhost) | fine |
