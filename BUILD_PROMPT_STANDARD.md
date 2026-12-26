@@ -1,7 +1,7 @@
 # BUILD_PROMPT_STANDARD — how each site carries its own guide
 
 **Author:** Fable, 2026-07-20, at Margus's direction: *"use me to make quality instructions and guides — my own plan of what I'd do on my best day — so others can do what's described well."*
-**Where this lives:** `docs/BUILD_PROMPT_STANDARD.md` (the method) + one `BUILD_PROMPT.md` in every `lehed/<site>/` root (the per-site instance).
+**Where this lives:** `BUILD_PROMPT_STANDARD.md` (the method) + one `BUILD_PROMPT.md` in every `lehed/<site>/` root (the per-site instance).
 **Read first:** `docs/AI_CORE_RULES.md`, `docs/EHITAJALE.md`. This standard does not repeat their rules — it assumes them and adds one thing: a *forward* guide per site.
 
 ---
