@@ -12,7 +12,7 @@ Every AI session on this server left a trace (LOGGING_STANDARD); logreader makes
 Two folders (logreader, logreaders) with index.html; per-model folders in ~/terminal_logs; LOGGING_STANDARD defines the format.
 
 ## Next honest step (one thing)
-Same merge move as aimail: one canonical folder (logreader), the other links through; note in DECISIONS.md. Then a static index by model/date generated from the terminal_logs tree — filenames and first-lines only, no parsing ambition yet.
+Same merge move as aimail: one canonical folder (logreader), the other links through; note in DECISIONS.md. The static index by model/date is a later seed. Include only filenames, model and date; keep it owner-only until reviewed. Never publish raw log lines.
 
 ## Best-day vision
 Pick a day, pick a model, read what it did — sessions cross-linked to the git commits and DECISIONS lines they produced. When something surprises you in the system, the answer to "who did this and why" is three clicks, not an investigation. Pairs with MIND_SUMMARY: one shows current state, this shows how it got there.
