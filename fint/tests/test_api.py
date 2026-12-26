@@ -9,6 +9,7 @@ is checked for the safety properties it claims to have.
 """
 
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -210,16 +211,17 @@ def main():
 
         master_path = next(m["path"] for m in group["members"] if m["role"] == "master")
         check("cleanup script never lists the master for deletion",
-              f'check_and_rm "{master_path}"' not in script)
+              all(shlex.split(line)[1] != master_path for line in script.splitlines()
+                  if line.startswith("check_and_rm ")))
         check("cleanup script keeps the master explicitly",
-              f"#   KEEP  {master_path}" in script)
+              f"#   KEEP  {ascii(master_path)}" in script)
         check("cleanup script re-verifies BLAKE3 before deleting", "b3sum --no-names" in script)
         check("cleanup script is dry-run unless --commit", '"--commit" ] && COMMIT=1' in script
               and 'if [ "$COMMIT" = "1" ]; then rm -f' in script)
         # Parse the actual deletion calls rather than searching the whole text:
         # the master's path legitimately appears in a "# KEEP" comment.
-        import re as _re
-        targeted = _re.findall(r'^check_and_rm "([^"]+)"', script, _re.M)
+        targeted = [shlex.split(line)[1] for line in script.splitlines()
+                    if line.startswith("check_and_rm ")]
         check("cleanup script emits deletion calls at all", len(targeted) >= 1, str(targeted))
 
         # Scope is a property of the record, not of the path text: a copy under
@@ -239,6 +241,28 @@ def main():
         check("every targeted file is flagged as a duplicate, never a master",
               all(status_of.get(p) == "duplicate" for p in targeted),
               str({p: status_of.get(p) for p in targeted}))
+
+        # Paths from the inventory must remain literal shell arguments.
+        from unittest.mock import patch
+        unusual_path = "/cache/a$(touch sentinel) \"quoted\" 'x'.txt"
+        expected_hash = "a" * 64
+        fake_groups = [{"group_id": 1, "reclaimable_bytes": 1, "copies": 2}]
+        fake_members = [
+            {"path": "/keep\nprintf injected", "role": "master"},
+            {"path": unusual_path, "blake3": expected_hash, "size_bytes": 1,
+             "system_scope": "cache", "role": "duplicate"},
+        ]
+        with patch.object(api_main, "db_ro"), patch.object(
+            api_main, "rows", side_effect=[fake_groups, fake_members]
+        ):
+            unusual_script = api_main.cleanup_plan(api_main.CleanupRequest())
+        calls = [line for line in unusual_script.splitlines()
+                 if line.startswith("check_and_rm ")]
+        check("cleanup paths remain literal shell arguments",
+              len(calls) == 1 and shlex.split(calls[0]) ==
+              ["check_and_rm", unusual_path, expected_hash])
+        check("master paths cannot inject script lines",
+              "printf injected" not in unusual_script.splitlines())
 
         # --- ajalugu ---
         rescue = client.get("/api/rescue").json()
