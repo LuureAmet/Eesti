@@ -92,19 +92,20 @@ function loadForm() {
     const data = savedData.formData || savedData;
     const timestamp = savedData.savedAt;
 
-    Object.keys(data).forEach(key => {
-        const input = form.querySelector(`[name="${key}"]`);
+    // Restore every control in a group, including previously unchecked choices.
+    Array.from(form.elements).forEach(input => {
+        if (input.type === 'checkbox' || input.type === 'radio') input.checked = false;
+    });
 
-        if (!input) return;
-
-        if (input.type === 'radio') {
-            const radio = form.querySelector(`input[name="${key}"][value="${data[key]}"]`);
-            if (radio) radio.checked = true;
-        } else if (input.type === 'checkbox') {
-            input.checked = Array.isArray(data[key]) ? data[key].includes(input.value) : data[key] === input.value;
-        } else {
-            input.value = data[key];
-        }
+    Object.entries(data).forEach(([key, value]) => {
+        Array.from(form.elements).filter(input => input.name === key).forEach(input => {
+            if (input.type === 'checkbox' || input.type === 'radio') {
+                const values = Array.isArray(value) ? value : [value];
+                input.checked = values.includes(input.value);
+            } else {
+                input.value = value;
+            }
+        });
     });
 
     updateProgress();
