@@ -15,6 +15,7 @@ Then open http://127.0.0.1:8420/
 from __future__ import annotations
 
 import json
+import shlex
 import sqlite3
 import sys
 from datetime import datetime, UTC
@@ -281,7 +282,7 @@ def cleanup_plan(req: CleanupRequest):
         "",
         "check_and_rm() {  # $1=path  $2=expected blake3",
         '  if [ ! -f "$1" ]; then echo "SKIP missing: $1"; skipped=$((skipped+1)); return; fi',
-        '  actual=$(b3sum --no-names "$1" 2>/dev/null | tr -d "[:space:]")',
+        '  actual=$(b3sum --no-names -- "$1" 2>/dev/null | tr -d "[:space:]")',
         '  if [ "$actual" != "$2" ]; then',
         '    echo "SKIP changed since scan: $1"; skipped=$((skipped+1)); return',
         "  fi",
@@ -306,9 +307,11 @@ def cleanup_plan(req: CleanupRequest):
         lines.append(f"# group {group['group_id']}  reclaim "
                      f"{group['reclaimable_bytes'] or 0:,} B  copies={group['copies']}")
         if master:
-            lines.append(f"#   KEEP  {master['path']}")
+            lines.append(f"#   KEEP  {ascii(master['path'])}")
         for victim in victims:
-            lines.append(f'check_and_rm "{victim["path"]}" "{victim["blake3"]}"')
+            path_arg = shlex.quote(victim["path"])
+            hash_arg = shlex.quote(victim["blake3"] or "")
+            lines.append(f"check_and_rm {path_arg} {hash_arg}")
             total += victim["size_bytes"] or 0
             count += 1
         lines.append("")
