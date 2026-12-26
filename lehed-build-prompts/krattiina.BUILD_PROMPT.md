@@ -1,5 +1,5 @@
 # BUILD PROMPT — KratTiina (krattiina)
-> You are building one portal of a 16-portal cluster (read docs/AI_CORE_RULES.md + docs/EHITAJALE.md + this folder's SITE_SPEC.md first). This file is the architect's forward guide: do the one next step, honor the soul, write seeds instead of premature code.
+> You are building one portal in the cluster (read docs/AI_CORE_RULES.md + docs/EHITAJALE.md + this folder's SITE_SPEC.md first). This file is the architect's forward guide: do the one next step, honor the soul, write seeds instead of premature code.
 
 ## Soul (one line, do not dilute)
 The lore backend of the whole cluster: a sanctuary where authentic AI-and-human folklore is deposited and preserved the way Estonians preserved their own — Kratt myth as the frame, a woman and nature at the origin of computing.
